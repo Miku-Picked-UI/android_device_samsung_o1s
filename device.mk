@@ -21,7 +21,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml
 
 # Camera - ID=52 is telephoto (binned), ID=50 is full-resolution 64 MP GW2 remosaic
-$(call soong_config_set,samsungCameraVars,extra_ids,52,50)
+O1S_CAMERA_EXTRA_IDS := 52,50
+$(call soong_config_set,samsungCameraVars,extra_ids,$(O1S_CAMERA_EXTRA_IDS))
 $(call soong_config_set_bool,samsungCameraVars,high_res_photo,true)
 
 # Display
