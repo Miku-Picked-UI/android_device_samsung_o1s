@@ -31,11 +31,11 @@ blob_fixups: blob_fixups_user_type = {
             '28 45 97 52 00 68 68 38 C0 03 5F D6',
             '20 00 80 52 1F 20 03 D5 C0 03 5F D6'
         )
-        # Stop the plugin loader thread after a failed load. Initialization
-        # already returns -EINVAL for a missing handle after joining the thread.
+        # Pet Detector is absent from the shipped vendor image. Keep the
+        # configuration mode disabled so its preview plugin is never scheduled.
         .sig_replace(
-            '20 00 80 52 EF FF FF 17 FD 7B BE A9 F4 4F 01 A9',
-            'E0 03 1F 2A'
+            '34 00 80 52 05 00 00 14 F4 03 1F 2A 03 00 00 14',
+            'F4 03 1F 2A'
         )
         .add_needed('libshim_camera.so'),
     'vendor/lib64/libvdis_core.so': blob_fixup()
