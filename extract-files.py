@@ -38,6 +38,15 @@ blob_fixups: blob_fixups_user_type = {
             'F4 03 1F 2A'
         )
         .add_needed('libshim_camera.so'),
+    'vendor/lib64/libtriplepreview_interface.so': blob_fixup()
+        # Open the telephoto sensor only from 10x (instead of 1.5x) in the SAT
+        # camera open ranges {ultrawide, wide, telephoto}. RAW captures from the
+        # telephoto sensor make the ISP firmware reset the device, so the logical
+        # camera stays on the wide sensor up to its 9.9x limit.
+        .sig_replace(
+            '00 00 00 3F 0A D7 1F 41 00 00 C0 3F 00 00 F0 41',
+            '00 00 00 3F 0A D7 1F 41 00 00 20 41 00 00 F0 41'
+        ),
     'vendor/lib64/libvdis_core.so': blob_fixup()
         .add_needed('libsensorndkbridge_shim.so')
         .add_needed('libutils-v32.so'),
