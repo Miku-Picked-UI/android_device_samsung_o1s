@@ -9,3 +9,6 @@ ro.vendor.fingerprint.type=udfps
 ro.carrier=unknown
 ro.radio.noril=no
 vendor.rild.libpath=/vendor/lib64/libsec-ril.so
+
+## Media
+ro.media.xml_variant.profiles=_o1s

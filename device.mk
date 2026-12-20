@@ -27,9 +27,10 @@ $(call soong_config_set,samsungCameraVars,extra_ids,$(O1S_CAMERA_EXTRA_IDS))
 $(call soong_config_set_bool,samsungCameraVars,high_res_photo,true)
 $(call soong_config_set_bool,samsungCameraVars,logical_zoom,true)
 
-# Media
+# Media - the common tree installs media_profiles_V1_0.xml, so the device
+# profiles use their own name, selected by ro.media.xml_variant.profiles.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml
+    $(LOCAL_PATH)/configs/media/media_profiles_o1s.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_o1s.xml
 
 # Display
 PRODUCT_COPY_FILES += \
