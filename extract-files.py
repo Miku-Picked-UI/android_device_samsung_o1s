@@ -46,6 +46,14 @@ blob_fixups: blob_fixups_user_type = {
         .sig_replace(
             '00 00 00 3F 0A D7 1F 41 00 00 C0 3F 00 00 F0 41',
             '00 00 00 3F 0A D7 1F 41 00 00 20 41 00 00 F0 41'
+        )
+        # Start the fallback range, in which the wide and telephoto sensors
+        # are kept open together, at 10x instead of 3x. Below 10x video
+        # recording otherwise streams both sensors and drops frames to keep
+        # them in sync.
+        .sig_replace(
+            '22 01 27 1E 43 01 27 1E 08 08 A8 52 63 0C 22 1E',
+            '22 01 27 1E 43 01 27 1E 08 24 A8 52 63 0C 22 1E'
         ),
     'vendor/lib64/libvdis_core.so': blob_fixup()
         .add_needed('libsensorndkbridge_shim.so')
